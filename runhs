@@ -1,0 +1,19 @@
+#!/bin/bash
+
+if [ -z "$1" ]; then
+    echo "Using ./runhs <file.hs>"
+    exit 1
+fi
+
+FILENAME=$(basename "$1" .hs)
+ghc "$1"
+clear
+
+if [ $? -eq 0 ]; then
+    ./"$FILENAME"
+    echo -e "\nDone!"
+    echo "Cleaning"
+    rm "$FILENAME" "$FILENAME.hi" "$FILENAME.o"
+else
+    echo "Error!"
+fi
